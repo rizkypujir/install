@@ -97,13 +97,17 @@ if has node; then
     skip "Node.js $(node -v)"
   else
     warn "Node.js $(node -v) outdated"
-    curl -fsSL https://deb.nodesource.com/setup_22.x | bash - 2>/dev/null
+    curl -fsSL https://deb.nodesource.com/setup_22.x -o /tmp/nodesource.sh 2>/dev/null
+    bash /tmp/nodesource.sh 2>/dev/null || true
+    rm -f /tmp/nodesource.sh
     install_pkg nodejs
     ok "Node.js $(node -v)"
   fi
 else
   if [ "$PKG" = "apt" ]; then
-    curl -fsSL https://deb.nodesource.com/setup_22.x | bash - 2>/dev/null
+    curl -fsSL https://deb.nodesource.com/setup_22.x -o /tmp/nodesource.sh 2>/dev/null
+    bash /tmp/nodesource.sh 2>/dev/null || true
+    rm -f /tmp/nodesource.sh
     install_pkg nodejs
   elif [ "$PKG" = "yum" ] || [ "$PKG" = "dnf" ]; then
     curl -fsSL https://rpm.nodesource.com/setup_22.x | bash - 2>/dev/null
